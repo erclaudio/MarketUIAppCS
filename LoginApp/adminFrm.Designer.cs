@@ -30,10 +30,10 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(adminFrm));
             this.flpButton = new System.Windows.Forms.FlowLayoutPanel();
-            this.label1 = new System.Windows.Forms.Label();
             this.profiliBtn = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
             this.button3 = new System.Windows.Forms.Button();
+            this.label1 = new System.Windows.Forms.Label();
             this.adminPnl = new System.Windows.Forms.Panel();
             this.flpButton.SuspendLayout();
             this.SuspendLayout();
@@ -49,18 +49,7 @@
             this.flpButton.Name = "flpButton";
             this.flpButton.Size = new System.Drawing.Size(1214, 63);
             this.flpButton.TabIndex = 0;
-            // 
-            // label1
-            // 
-            this.label1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.label1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(192)))));
-            this.label1.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.label1.ForeColor = System.Drawing.Color.Cornsilk;
-            this.label1.Location = new System.Drawing.Point(12, 85);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(1214, 5);
-            this.label1.TabIndex = 1;
+            this.flpButton.Paint += new System.Windows.Forms.PaintEventHandler(this.flpButton_Paint);
             // 
             // profiliBtn
             // 
@@ -74,7 +63,7 @@
             this.profiliBtn.Name = "profiliBtn";
             this.profiliBtn.Size = new System.Drawing.Size(150, 57);
             this.profiliBtn.TabIndex = 0;
-            this.profiliBtn.Text = "Utenti";
+            this.profiliBtn.Text = "Users";
             this.profiliBtn.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.profiliBtn.UseVisualStyleBackColor = true;
             this.profiliBtn.Click += new System.EventHandler(this.button1_Click);
@@ -91,7 +80,7 @@
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(150, 57);
             this.button2.TabIndex = 1;
-            this.button2.Text = "Profilo";
+            this.button2.Text = "Profile";
             this.button2.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.button2.UseVisualStyleBackColor = true;
             this.button2.Click += new System.EventHandler(this.button2_Click);
@@ -112,6 +101,18 @@
             this.button3.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.button3.UseVisualStyleBackColor = true;
             this.button3.Click += new System.EventHandler(this.button3_Click);
+            // 
+            // label1
+            // 
+            this.label1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.label1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(192)))));
+            this.label1.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            this.label1.ForeColor = System.Drawing.Color.Cornsilk;
+            this.label1.Location = new System.Drawing.Point(12, 85);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(1214, 5);
+            this.label1.TabIndex = 1;
             // 
             // adminPnl
             // 

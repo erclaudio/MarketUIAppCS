@@ -55,7 +55,22 @@
     <Compile Include="adminFrm.Designer.cs">
       <DependentUpon>adminFrm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Ausiliare.cs" />
+    <Compile Include="Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="manageStoreFrm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="manageStoreFrm.Designer.cs">
+      <DependentUpon>manageStoreFrm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="storeFrm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="storeFrm.Designer.cs">
+      <DependentUpon>storeFrm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Utyls.cs" />
     <Compile Include="dashboardFrm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -75,7 +90,7 @@
     <Compile Include="manageProfileFrm.Designer.cs">
       <DependentUpon>manageProfileFrm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Modelli.cs" />
+    <Compile Include="Models.cs" />
     <Compile Include="profiliFrm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -104,6 +119,9 @@
     <EmbeddedResource Include="manageProfileFrm.resx">
       <DependentUpon>manageProfileFrm.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="manageStoreFrm.resx">
+      <DependentUpon>manageStoreFrm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="profiliFrm.resx">
       <DependentUpon>profiliFrm.cs</DependentUpon>
     </EmbeddedResource>
@@ -117,6 +135,9 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
+    <EmbeddedResource Include="storeFrm.resx">
+      <DependentUpon>storeFrm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="User.resx">
       <DependentUpon>User.cs</DependentUpon>
     </EmbeddedResource>

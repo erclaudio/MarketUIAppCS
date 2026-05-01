@@ -14,57 +14,57 @@ namespace LoginApp
 {
     internal class DBoperations
     {
-        static string pathProfili = AppDomain.CurrentDomain.BaseDirectory + @"\Database\Profili.json";
-        static string pathUtenti = AppDomain.CurrentDomain.BaseDirectory + @"\Database\Utenti.json";
+        static string profilesPath = AppDomain.CurrentDomain.BaseDirectory + @"\Database\Profiles.json";
+        static string usersPath = AppDomain.CurrentDomain.BaseDirectory + @"\Database\Users.json";
         #region Profili
-        public static ResponseModel.Response_Profili GetListaProfili()
+        public static ResponseModel.Response_Profiles GetListProfiles()
         {
-            ResponseModel.Response_Profili responseProfili = new ResponseModel.Response_Profili();
+            ResponseModel.Response_Profiles responseProfiles = new ResponseModel.Response_Profiles();
             try
             {
-                if (File.Exists(pathProfili))
+                if (File.Exists(profilesPath))
                 {
-                    string infoListaProfili = File.ReadAllText(pathProfili);
-                    responseProfili.ListaProfili = JsonConvert.DeserializeObject<List<Modelli.Profilo>>(infoListaProfili);
-                    responseProfili.Info = string.Empty;
+                    string infoListProfiles = File.ReadAllText(profilesPath);
+                    responseProfiles.ListProfiles = JsonConvert.DeserializeObject<List<Models.Profile>>(infoListProfiles);
+                    responseProfiles.Info = string.Empty;
 
                 }
                 else
                 {
-                    responseProfili.ListaProfili = null;
-                    responseProfili.Info = "Non Esiste nessun profilo ...";
+                    responseProfiles.ListProfiles = null;
+                    responseProfiles.Info = "No profiles exist ...";
                 }
             }
             catch (Exception e)
             {
-                //MessageBox.Show(string.Format("Attenzione: {0}\n{1}",e.Message, e.StackTrace), "Errore di lettura", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                responseProfili.ListaProfili = new List<Modelli.Profilo>();
-                responseProfili.Info = e.Message + "\n" + e.StackTrace;
+                //MessageBox.Show(string.Format("Warning: {0}\n{1}",e.Message, e.StackTrace), "Reading Error", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                responseProfiles.ListProfiles = new List<Models.Profile>();
+                responseProfiles.Info = e.Message + "\n" + e.StackTrace;
             }
-            return responseProfili;
+            return responseProfiles;
         }
 
-        public static void CreateProfile(Modelli.Profilo profilo, out string info)
+        public static void CreateProfile(Models.Profile profile, out string info)
         {            
             info = string.Empty ;
             try
             {
-                if (File.Exists(pathProfili))
+                if (File.Exists(profilesPath))
                 {
-                    string infoListaProfili = File.ReadAllText(pathProfili);
-                    var letturaFile = JsonConvert.DeserializeObject<List<Modelli.Profilo>>(infoListaProfili);                    
+                    string infoListProfiles = File.ReadAllText(profilesPath);
+                    var readingFile = JsonConvert.DeserializeObject<List<Models.Profile>>(infoListProfiles);                    
 
-                    var exists = letturaFile.Exists(lf => lf.Tipo.ToLower() == profilo.Tipo.ToLower());
+                    var exists = readingFile.Exists(lf => lf.Type.ToLower() == profile.Type.ToLower());
                     if (exists)
                     {
-                        info = $"Profile Already Exists of Type{profilo.Tipo} ";
+                        info = $"Profile Already Exists of Type{profile.Type} ";
                     }
                     else
                     {
-                        letturaFile.Add(profilo);
-                        using (StreamWriter sw = new StreamWriter(pathProfili, false))
+                        readingFile.Add(profile);
+                        using (StreamWriter sw = new StreamWriter(profilesPath, false))
                         {
-                            sw.WriteLine(JsonConvert.SerializeObject(letturaFile));
+                            sw.WriteLine(JsonConvert.SerializeObject(readingFile));
                             sw.Close();
                         }
                     }                  
@@ -73,64 +73,122 @@ namespace LoginApp
                 
                 else
                 {
-                    File.Create(pathProfili).Close();
-                    List<Modelli.Profilo> listaProfili = new List<Modelli.Profilo>();
-                    listaProfili.Add(profilo);
-                    using (StreamWriter sw = new StreamWriter(pathProfili, false))
+                    Directory.CreateDirectory(Path.GetDirectoryName(profilesPath));
+                    File.Create(profilesPath).Close();
+                    List<Models.Profile> ListProfiles = new List<Models.Profile>();
+                    ListProfiles.Add(profile);
+                    using (StreamWriter sw = new StreamWriter(profilesPath, false))
                     {
-                        sw.WriteLine(JsonConvert.SerializeObject(listaProfili));
+                        sw.WriteLine(JsonConvert.SerializeObject(ListProfiles));
                         sw.Close();
                     }                    
                 }                
             }
             catch (Exception ex)
             {
-               info = $"Errore: {ex.Message}\n {ex.StackTrace}";
+               info = $"Error: {ex.Message}\n {ex.StackTrace}";
                 
             }            
         }
 
-        public static int GetIdProfili()
+        public static void EditProfile(Models.Profile profile, out string info)
+        {
+            info = string.Empty;
+            try
+            {
+                string infoListProfiles = File.ReadAllText(profilesPath);
+                var readingFile = JsonConvert.DeserializeObject<List<Models.Profile>>(infoListProfiles);
+
+                var existing = readingFile.FirstOrDefault(lf => lf.ID == profile.ID);
+                if (existing != null)
+                {
+                    existing.Type = profile.Type;
+                    existing.Description = profile.Description;
+                    using (StreamWriter sw = new StreamWriter(profilesPath, false))
+                    {
+                        sw.WriteLine(JsonConvert.SerializeObject(readingFile));
+                        sw.Close();
+                    }
+                }
+                else
+                {
+                    info = "Profile not found";
+                }
+            }
+            catch (Exception ex)
+            {
+                info = $"Error: {ex.Message}\n{ex.StackTrace}";
+            }
+        }
+
+        public static void DeleteProfile(int id, out string info)
+        {
+            info = string.Empty;
+            try
+            {
+                string infoListProfiles = File.ReadAllText(profilesPath);
+                var readingFile = JsonConvert.DeserializeObject<List<Models.Profile>>(infoListProfiles);
+
+                var existing = readingFile.FirstOrDefault(lf => lf.ID == id);
+                if (existing != null)
+                {
+                    readingFile.Remove(existing);
+                    using (StreamWriter sw = new StreamWriter(profilesPath, false))
+                    {
+                        sw.WriteLine(JsonConvert.SerializeObject(readingFile));
+                        sw.Close();
+                    }
+                }
+                else
+                {
+                    info = "Profile not found";
+                }
+            }
+            catch (Exception ex)
+            {
+                info = $"Error: {ex.Message}\n{ex.StackTrace}";
+            }
+        }
+        public static int GetProfileId()
         {
             int Id = 0;
-            if (File.Exists(pathProfili))
+            if (File.Exists(profilesPath))
             {
-                string infoListaProfili = File.ReadAllText(pathProfili);
-                List<Modelli.Profilo> lista = JsonConvert.DeserializeObject<List<Modelli.Profilo>>(infoListaProfili);
-                Id = lista.Max(l => l.ID + 1);
+                string infoListProfiles = File.ReadAllText(profilesPath);
+                List<Models.Profile> list = JsonConvert.DeserializeObject<List<Models.Profile>>(infoListProfiles);
+                if (File.Exists(profilesPath) && list!=null && list.Count > 0)
+                    Id = list.Max(l => l.ID);
             }
             return Id + 1;
         }
 
         #endregion
-        //#region Utenti       
-        //public static ResponseModel.Response_Utenti GetListaUtenti()
-        //{
-        //    ResponseModel.Response_Profili responseProfili = new ResponseModel.Response_Profili();
-        //    try
-        //    {
-        //        if (File.Exists(pathProfili))
-        //        {
-        //            string infoListaProfili = File.ReadAllText(pathProfili);
-        //            responseProfili.ListaProfili = JsonConvert.DeserializeObject<List<Modelli.Profilo>>(infoListaProfili);
-        //            responseProfili.Info = string.Empty;
 
-        //        }
-        //        else
-        //        {
-        //            responseProfili.ListaProfili = null;
-        //            responseProfili.Info = "Non Esiste nessun profilo ...";
-        //        }
-        //    }
-        //    catch (Exception e)
-        //    {
-        //        //MessageBox.Show(string.Format("Attenzione: {0}\n{1}",e.Message, e.StackTrace), "Errore di lettura", MessageBoxButtons.OK, MessageBoxIcon.Information);
-        //        responseProfili.ListaProfili = new List<Modelli.Profilo>();
-        //        responseProfili.Info = e.Message + "\n" + e.StackTrace;
-        //    }
-        //    return responseProfili;
+        #region Store
+        public static ResponseModel.Response_Products GetListProducts()
+        {
+            // TODO: implement this method following the same pattern as GetListProfiles
+            throw new NotImplementedException();
+        }
 
-        //}
-        //#endregion
+        public static void CreateProduct(Models.Product product, out string info)
+        {
+            // TODO: implement this method following the same pattern as CreateProfile
+            throw new NotImplementedException();
+        }
+
+        public static void EditProduct(Models.Product product, out string info)
+        {
+            // TODO: implement this method following the same pattern as EditProfile
+            throw new NotImplementedException();
+        }
+
+        public static void DeleteProduct(int id, out string info)
+        {
+            // TODO: implement this method following the same pattern as DeleteProfile
+            throw new NotImplementedException();
+        }
+
+        #endregion
     }
 }

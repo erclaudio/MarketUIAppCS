@@ -57,9 +57,9 @@
             this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(192)))));
             this.label1.Location = new System.Drawing.Point(12, 9);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(92, 32);
+            this.label1.Size = new System.Drawing.Size(90, 32);
             this.label1.TabIndex = 1;
-            this.label1.Text = "Utenti";
+            this.label1.Text = "Users";
             // 
             // grbSearch
             // 
@@ -74,7 +74,7 @@
             this.grbSearch.Size = new System.Drawing.Size(352, 71);
             this.grbSearch.TabIndex = 2;
             this.grbSearch.TabStop = false;
-            this.grbSearch.Text = "Cerca Utente";
+            this.grbSearch.Text = "Find User";
             // 
             // button1
             // 
@@ -112,7 +112,7 @@
             this.groupBox1.Size = new System.Drawing.Size(770, 278);
             this.groupBox1.TabIndex = 3;
             this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "Lista";
+            this.groupBox1.Text = "List";
             this.groupBox1.Enter += new System.EventHandler(this.groupBox1_Enter);
             // 
             // dataGridView1
@@ -142,6 +142,7 @@
             this.dataGridView1.RowTemplate.Height = 30;
             this.dataGridView1.Size = new System.Drawing.Size(505, 150);
             this.dataGridView1.TabIndex = 3;
+            this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
             // 
             // Column1
             // 
@@ -153,38 +154,38 @@
             // Column2
             // 
             this.Column2.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.Column2.HeaderText = "Nome";
+            this.Column2.HeaderText = "Name";
             this.Column2.Name = "Column2";
             this.Column2.ReadOnly = true;
             // 
             // Column3
             // 
             this.Column3.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.Column3.HeaderText = "Cognome";
+            this.Column3.HeaderText = "Surname";
             this.Column3.Name = "Column3";
             this.Column3.ReadOnly = true;
             // 
             // Column6
             // 
-            this.Column6.HeaderText = "Utenza";
+            this.Column6.HeaderText = "User";
             this.Column6.Name = "Column6";
             this.Column6.ReadOnly = true;
             // 
             // Column7
             // 
-            this.Column7.HeaderText = "Passaparola";
+            this.Column7.HeaderText = "Password";
             this.Column7.Name = "Column7";
             this.Column7.ReadOnly = true;
             // 
             // Column8
             // 
-            this.Column8.HeaderText = "Profilo";
+            this.Column8.HeaderText = "Profile";
             this.Column8.Name = "Column8";
             this.Column8.ReadOnly = true;
             // 
             // Column9
             // 
-            this.Column9.HeaderText = "Attivo";
+            this.Column9.HeaderText = "Active";
             this.Column9.Name = "Column9";
             this.Column9.ReadOnly = true;
             // 

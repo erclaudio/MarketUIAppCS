@@ -51,7 +51,7 @@ namespace LoginApp
 
         private void button1_Click(object sender, EventArgs e)
         {
-            Ausiliare.loadForm(new adminFrm(), formPnl);
+            Utyls.loadForm(new adminFrm(), formPnl);
         }
 
         private void formPnl_Paint(object sender, PaintEventArgs e)
@@ -60,6 +60,11 @@ namespace LoginApp
         }
 
         private void dashboardFrm_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button2_Click(object sender, EventArgs e)
         {
 
         }

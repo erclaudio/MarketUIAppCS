@@ -15,7 +15,7 @@ namespace LoginApp
         public profiliFrm()
         {
             InitializeComponent();
-            Ausiliare.DataGridViewStyle(this.dataGridView1);
+            Utyls.DataGridViewStyle(this.dataGridView1);
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -30,22 +30,23 @@ namespace LoginApp
         }
         public void ReadData()
         {
-            var result = DBoperations.GetListaProfili();
+            var result = DBoperations.GetListProfiles();
+            dataGridView1.Rows.Clear();
             if (string.IsNullOrEmpty(result.Info))
             {
-                if (result.ListaProfili.Count > 0)
+                if (result.ListProfiles.Count > 0)
                 {
                     dataGridView1.Rows.Clear();
-                    foreach (var row in result.ListaProfili)
+                    foreach (var row in result.ListProfiles)
                     {
-                        dataGridView1.Rows.Add(row.ID, row.Tipo, row.Descrzione);
+                        dataGridView1.Rows.Add(row.ID, row.Type, row.Description);
                     }
                     dataGridView1.ClearSelection();
                 }
             }
             else
             {
-                MessageBox.Show(result.Info, "Lettura Profili", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(result.Info, "Loading Profiles", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
 
@@ -66,6 +67,21 @@ namespace LoginApp
 
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
+            if (e.RowIndex < 0) return; // ignore header clicks
+
+            int id = Convert.ToInt32(dataGridView1.Rows[e.RowIndex].Cells[0].Value);
+            string type = dataGridView1.Rows[e.RowIndex].Cells[1].Value.ToString();
+            string description = dataGridView1.Rows[e.RowIndex].Cells[2].Value.ToString();
+
+            if (e.ColumnIndex == 3) // edit button column
+            {
+                new manageProfileFrm(this, 2, type, description, id).ShowDialog();
+            }
+            else if (e.ColumnIndex == 4) // delete button column
+            {
+                new manageProfileFrm(this, 3, type, description, id).ShowDialog();
+                ReadData();
+            }
 
         }
     }
