@@ -8,7 +8,7 @@ using System.Windows.Forms;
 
 namespace LoginApp
 {
-    internal class Ausiliare
+    internal class Utils
     {
         public static void loadForm(Form frm, Panel pnl)
         {

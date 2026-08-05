@@ -1,6 +1,6 @@
 ﻿namespace LoginApp
 {
-    partial class User
+    partial class UserFrm
     {
         /// <summary>
         /// Required designer variable.
@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(User));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(UserFrm));
             this.label1 = new System.Windows.Forms.Label();
             this.grbSearch = new System.Windows.Forms.GroupBox();
             this.button1 = new System.Windows.Forms.Button();

@@ -15,7 +15,7 @@ namespace LoginApp
         public profiliFrm()
         {
             InitializeComponent();
-            Ausiliare.DataGridViewStyle(this.dataGridView1);
+            Utils.DataGridViewStyle(this.dataGridView1);
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -33,12 +33,12 @@ namespace LoginApp
             var result = DBoperations.GetListaProfili();
             if (string.IsNullOrEmpty(result.Info))
             {
-                if (result.ListaProfili.Count > 0)
+                if (result.Profiles.Count > 0)
                 {
                     dataGridView1.Rows.Clear();
-                    foreach (var row in result.ListaProfili)
+                    foreach (var row in result.Profiles)
                     {
-                        dataGridView1.Rows.Add(row.ID, row.Tipo, row.Descrzione);
+                        dataGridView1.Rows.Add(row.ID, row.Type, row.Description);
                     }
                     dataGridView1.ClearSelection();
                 }

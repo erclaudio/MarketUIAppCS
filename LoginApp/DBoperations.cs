@@ -9,60 +9,62 @@ using System.Windows.Forms;
 using Microsoft.SqlServer.Server;
 using System.Globalization;
 using System.Reflection;
+using LoginApp.Models;
 
 namespace LoginApp
 {
     internal class DBoperations
     {
-        static string pathProfili = AppDomain.CurrentDomain.BaseDirectory + @"\Database\Profili.json";
-        static string pathUtenti = AppDomain.CurrentDomain.BaseDirectory + @"\Database\Utenti.json";
+        static string profilePath = AppDomain.CurrentDomain.BaseDirectory + @"\Database\Profili.json";
+        static string userPath = AppDomain.CurrentDomain.BaseDirectory + @"\Database\Utenti.json";
+
         #region Profili
-        public static ResponseModel.Response_Profili GetListaProfili()
+        public static ResponseProfile GetListaProfili()
         {
-            ResponseModel.Response_Profili responseProfili = new ResponseModel.Response_Profili();
+            ResponseProfile responseProfili = new ResponseProfile();
             try
             {
-                if (File.Exists(pathProfili))
+                if (File.Exists(profilePath))
                 {
-                    string infoListaProfili = File.ReadAllText(pathProfili);
-                    responseProfili.ListaProfili = JsonConvert.DeserializeObject<List<Modelli.Profilo>>(infoListaProfili);
+                    string infoListaProfili = File.ReadAllText(profilePath);
+                    responseProfili.Profiles = JsonConvert.DeserializeObject<List<Profile>>(infoListaProfili);
                     responseProfili.Info = string.Empty;
 
                 }
                 else
                 {
-                    responseProfili.ListaProfili = null;
+                    responseProfili.Profiles = null;
                     responseProfili.Info = "Non Esiste nessun profilo ...";
                 }
             }
             catch (Exception e)
             {
                 //MessageBox.Show(string.Format("Attenzione: {0}\n{1}",e.Message, e.StackTrace), "Errore di lettura", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                responseProfili.ListaProfili = new List<Modelli.Profilo>();
+                responseProfili.Profiles = new List<Profile>();
                 responseProfili.Info = e.Message + "\n" + e.StackTrace;
             }
             return responseProfili;
         }
 
-        public static void CreateProfile(Modelli.Profilo profilo, out string info)
+        public static void CreateProfile(Profile profilo, out string info)
         {            
             info = string.Empty ;
             try
             {
-                if (File.Exists(pathProfili))
+                if (File.Exists(profilePath))
                 {
-                    string infoListaProfili = File.ReadAllText(pathProfili);
-                    var letturaFile = JsonConvert.DeserializeObject<List<Modelli.Profilo>>(infoListaProfili);                    
+                    string infoListaProfili = File.ReadAllText(profilePath);
+                    var letturaFile = JsonConvert.DeserializeObject<List<Profile>>(infoListaProfili);                    
 
-                    var exists = letturaFile.Exists(lf => lf.Tipo.ToLower() == profilo.Tipo.ToLower());
+                    var exists = letturaFile.Exists(lf => lf.Type.ToLower() == profilo.Type.ToLower());
                     if (exists)
                     {
-                        info = $"Profile Already Exists of Type{profilo.Tipo} ";
+                        info = $"Profile Already Exists of Type{profilo.Type} ";
                     }
                     else
                     {
                         letturaFile.Add(profilo);
-                        using (StreamWriter sw = new StreamWriter(pathProfili, false))
+                        using (StreamWriter sw = new StreamWriter(profilePath, false))
                         {
                             sw.WriteLine(JsonConvert.SerializeObject(letturaFile));
                             sw.Close();
@@ -73,10 +75,10 @@ namespace LoginApp
                 
                 else
                 {
-                    File.Create(pathProfili).Close();
-                    List<Modelli.Profilo> listaProfili = new List<Modelli.Profilo>();
+                    File.Create(profilePath).Close();
+                    List<Profile> listaProfili = new List<Profile>();
                     listaProfili.Add(profilo);
-                    using (StreamWriter sw = new StreamWriter(pathProfili, false))
+                    using (StreamWriter sw = new StreamWriter(profilePath, false))
                     {
                         sw.WriteLine(JsonConvert.SerializeObject(listaProfili));
                         sw.Close();
@@ -93,10 +95,10 @@ namespace LoginApp
         public static int GetIdProfili()
         {
             int Id = 0;
-            if (File.Exists(pathProfili))
+            if (File.Exists(profilePath))
             {
-                string infoListaProfili = File.ReadAllText(pathProfili);
-                List<Modelli.Profilo> lista = JsonConvert.DeserializeObject<List<Modelli.Profilo>>(infoListaProfili);
+                string infoListaProfili = File.ReadAllText(profilePath);
+                List<Profile> lista = JsonConvert.DeserializeObject<List<Profile>>(infoListaProfili);
                 Id = lista.Max(l => l.ID + 1);
             }
             return Id + 1;

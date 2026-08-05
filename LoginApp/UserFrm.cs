@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace LoginApp
 {
-    public partial class User : Form
+    public partial class UserFrm : Form
     {
-        public User()
+        public UserFrm()
         {
             InitializeComponent();
         }

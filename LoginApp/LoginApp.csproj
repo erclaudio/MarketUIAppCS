@@ -55,7 +55,10 @@
     <Compile Include="adminFrm.Designer.cs">
       <DependentUpon>adminFrm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Ausiliare.cs" />
+    <Compile Include="Models\Profile.cs" />
+    <Compile Include="Models\ResponseUser.cs" />
+    <Compile Include="Models\User.cs" />
+    <Compile Include="Utils.cs" />
     <Compile Include="dashboardFrm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -75,7 +78,6 @@
     <Compile Include="manageProfileFrm.Designer.cs">
       <DependentUpon>manageProfileFrm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Modelli.cs" />
     <Compile Include="profiliFrm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -84,13 +86,13 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="ResponseModel.cs" />
+    <Compile Include="Models\ResponseProfile.cs" />
     <Compile Include="styleHeaders.cs" />
-    <Compile Include="User.cs">
+    <Compile Include="UserFrm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="User.Designer.cs">
-      <DependentUpon>User.cs</DependentUpon>
+    <Compile Include="UserFrm.Designer.cs">
+      <DependentUpon>UserFrm.cs</DependentUpon>
     </Compile>
     <EmbeddedResource Include="adminFrm.resx">
       <DependentUpon>adminFrm.cs</DependentUpon>
@@ -117,8 +119,8 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
-    <EmbeddedResource Include="User.resx">
-      <DependentUpon>User.cs</DependentUpon>
+    <EmbeddedResource Include="UserFrm.resx">
+      <DependentUpon>UserFrm.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="bin\Debug\LoginApp.exe.config" />
     <None Include="packages.config" />

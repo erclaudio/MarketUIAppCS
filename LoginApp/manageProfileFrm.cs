@@ -1,4 +1,5 @@
-﻿using System;
+﻿using LoginApp.Models;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -47,10 +48,10 @@ namespace LoginApp
         {
             try
             {
-                Modelli.Profilo profilo = new Modelli.Profilo
+                Profile profilo = new Profile
                 {
-                    Tipo = txbType.Text,
-                    Descrzione = txbDesc.Text,
+                    Type = txbType.Text,
+                    Description = txbDesc.Text,
                     ID = DBoperations.GetIdProfili()
                 };
                 string info;
