@@ -3,69 +3,68 @@ using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 
-namespace LoginApp
+namespace LoginApp;
+
+public partial class adminFrm : Form
 {
-    public partial class adminFrm : Form
+    public adminFrm()
     {
-        public adminFrm()
-        {
-            InitializeComponent();
-            ManageStyleButton();
-        }
+        InitializeComponent();
+        ManageStyleButton();
+    }
 
-        private void button3_Click(object sender, EventArgs e)
-        {
+    private void button3_Click(object sender, EventArgs e)
+    {
 
-        }
+    }
 
-        private void button1_Click(object sender, EventArgs e)
-        {            
-            Utils.loadForm(new profiliFrm(), adminPnl);
-        }
+    private void button1_Click(object sender, EventArgs e)
+    {            
+        Utils.loadForm(new profileFrm(), adminPnl);
+    }
 
-        private void button2_Click(object sender, EventArgs e)
-        {
-            Utils.loadForm(new UserFrm(), adminPnl);
-        }
+    private void button2_Click(object sender, EventArgs e)
+    {
+        Utils.loadForm(new UserFrm(), adminPnl);
+    }
 
-        private void adminFrm_Load(object sender, EventArgs e)
-        {
+    private void adminFrm_Load(object sender, EventArgs e)
+    {
 
-        }
-        private void ManageStyleButton()
+    }
+    private void ManageStyleButton()
+    { 
+        foreach (Control control1 in flpButton.Controls.OfType<Button>()) 
         { 
-            foreach (Control control1 in flpButton.Controls.OfType<Button>()) 
-            { 
-                var obj1 = (Button) control1;
-                
-                obj1.Click += delegate
+            var obj1 = (Button) control1;
+            
+            obj1.Click += delegate
+            {
+                foreach (Control control2 in flpButton.Controls.OfType<Button>())
                 {
-                    foreach (Control control2 in flpButton.Controls.OfType<Button>())
-                    {
-                        var obj2 = (Button)control2;
+                    var obj2 = (Button)control2;
 
-                        obj2.BackColor = Color.White;
-                        obj2.ForeColor = Color.Black;
-                    }
-                    obj1.BackColor = Color.Black;
-                    obj1.ForeColor = Color.White;
-                };
-            }
+                    obj2.BackColor = Color.White;
+                    obj2.ForeColor = Color.Black;
+                }
+                obj1.BackColor = Color.Black;
+                obj1.ForeColor = Color.White;
+            };
         }
+    }
 
-        private void pnlForm_Paint(object sender, PaintEventArgs e)
-        {
+    private void pnlForm_Paint(object sender, PaintEventArgs e)
+    {
 
-        }
+    }
 
-        private void panel1_Paint(object sender, PaintEventArgs e)
-        {
+    private void panel1_Paint(object sender, PaintEventArgs e)
+    {
 
-        }
+    }
 
-        private void adminPnl_Paint(object sender, PaintEventArgs e)
-        {
+    private void adminPnl_Paint(object sender, PaintEventArgs e)
+    {
 
-        }
     }
 }

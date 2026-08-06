@@ -1,15 +1,9 @@
-﻿using LoginApp.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 
-namespace LoginApp.Models
+namespace LoginApp.Models;
+
+public class ResponseProfile
 {
-    public class ResponseProfile
-    {
-        public List<Profile> Profiles { get; set; }
-        public string Info { get; set; }
-    }
+    public List<Profile> Profiles { get; set; }
+    public string Info { get; set; }
 }

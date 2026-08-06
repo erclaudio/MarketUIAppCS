@@ -1,6 +1,5 @@
-﻿namespace LoginApp
+﻿namespace LoginApp;
+
+internal class styleHeaders
 {
-    internal class styleHeaders
-    {
-    }
 }
