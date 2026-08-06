@@ -1,231 +1,233 @@
-﻿namespace LoginApp
+﻿namespace LoginApp;
+
+partial class profileFrm
 {
-    partial class profiliFrm
+    /// <summary>
+    /// Required designer variable.
+    /// </summary>
+    private System.ComponentModel.IContainer components = null;
+
+    /// <summary>
+    /// Clean up any resources being used.
+    /// </summary>
+    /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+    protected override void Dispose(bool disposing)
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
-
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-        protected override void Dispose(bool disposing)
+        if (disposing && (components != null))
         {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
-            base.Dispose(disposing);
+            components.Dispose();
         }
-
-        #region Windows Form Designer generated code
-
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
-        private void InitializeComponent()
-        {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(profiliFrm));
-            this.label1 = new System.Windows.Forms.Label();
-            this.grbSearch = new System.Windows.Forms.GroupBox();
-            this.button1 = new System.Windows.Forms.Button();
-            this.textBox1 = new System.Windows.Forms.TextBox();
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column4 = new System.Windows.Forms.DataGridViewImageColumn();
-            this.Column5 = new System.Windows.Forms.DataGridViewImageColumn();
-            this.button2 = new System.Windows.Forms.Button();
-            this.grbSearch.SuspendLayout();
-            this.groupBox1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
-            this.SuspendLayout();
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Arial", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(192)))));
-            this.label1.Location = new System.Drawing.Point(12, 9);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(93, 32);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "Profili";
-            // 
-            // grbSearch
-            // 
-            this.grbSearch.BackColor = System.Drawing.Color.White;
-            this.grbSearch.Controls.Add(this.button1);
-            this.grbSearch.Controls.Add(this.textBox1);
-            this.grbSearch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.grbSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.grbSearch.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(192)))));
-            this.grbSearch.Location = new System.Drawing.Point(18, 44);
-            this.grbSearch.Name = "grbSearch";
-            this.grbSearch.Size = new System.Drawing.Size(352, 71);
-            this.grbSearch.TabIndex = 1;
-            this.grbSearch.TabStop = false;
-            this.grbSearch.Text = "Cerca Profilo";
-            this.grbSearch.SizeChanged += new System.EventHandler(this.grbSearch_SizeChanged);
-            // 
-            // button1
-            // 
-            this.button1.BackColor = System.Drawing.Color.White;
-            this.button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.button1.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.button1.FlatAppearance.BorderSize = 0;
-            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button1.Image = ((System.Drawing.Image)(resources.GetObject("button1.Image")));
-            this.button1.Location = new System.Drawing.Point(289, 10);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(50, 50);
-            this.button1.TabIndex = 1;
-            this.button1.UseVisualStyleBackColor = false;
-            this.button1.Click += new System.EventHandler(this.button1_Click);
-            // 
-            // textBox1
-            // 
-            this.textBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox1.Location = new System.Drawing.Point(6, 21);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(266, 26);
-            this.textBox1.TabIndex = 0;
-            // 
-            // groupBox1
-            // 
-            this.groupBox1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left)));
-            this.groupBox1.BackColor = System.Drawing.Color.White;
-            this.groupBox1.Controls.Add(this.dataGridView1);
-            this.groupBox1.Controls.Add(this.button2);
-            this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(192)))));
-            this.groupBox1.Location = new System.Drawing.Point(18, 121);
-            this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(565, 278);
-            this.groupBox1.TabIndex = 2;
-            this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "Lista";
-            this.groupBox1.Enter += new System.EventHandler(this.groupBox1_Enter);
-            // 
-            // dataGridView1
-            // 
-            this.dataGridView1.AllowUserToAddRows = false;
-            this.dataGridView1.AllowUserToDeleteRows = false;
-            this.dataGridView1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left)));
-            this.dataGridView1.BackgroundColor = System.Drawing.Color.White;
-            this.dataGridView1.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.dataGridView1.ColumnHeadersHeight = 35;
-            this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.Column1,
-            this.Column2,
-            this.Column3,
-            this.Column4,
-            this.Column5});
-            this.dataGridView1.Location = new System.Drawing.Point(2, 17);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.ReadOnly = true;
-            this.dataGridView1.RowHeadersVisible = false;
-            this.dataGridView1.RowTemplate.Height = 30;
-            this.dataGridView1.Size = new System.Drawing.Size(505, 150);
-            this.dataGridView1.TabIndex = 3;
-            this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
-            // 
-            // Column1
-            // 
-            this.Column1.HeaderText = "ID";
-            this.Column1.Name = "Column1";
-            this.Column1.ReadOnly = true;
-            this.Column1.Width = 50;
-            // 
-            // Column2
-            // 
-            this.Column2.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.Column2.HeaderText = "Tipo";
-            this.Column2.Name = "Column2";
-            this.Column2.ReadOnly = true;
-            // 
-            // Column3
-            // 
-            this.Column3.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.Column3.HeaderText = "Description";
-            this.Column3.Name = "Column3";
-            this.Column3.ReadOnly = true;
-            // 
-            // Column4
-            // 
-            this.Column4.HeaderText = "";
-            this.Column4.Image = ((System.Drawing.Image)(resources.GetObject("Column4.Image")));
-            this.Column4.Name = "Column4";
-            this.Column4.ReadOnly = true;
-            this.Column4.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.Column4.Width = 50;
-            // 
-            // Column5
-            // 
-            this.Column5.HeaderText = "";
-            this.Column5.Image = ((System.Drawing.Image)(resources.GetObject("Column5.Image")));
-            this.Column5.Name = "Column5";
-            this.Column5.ReadOnly = true;
-            this.Column5.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.Column5.Width = 50;
-            // 
-            // button2
-            // 
-            this.button2.BackColor = System.Drawing.Color.White;
-            this.button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.button2.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.button2.FlatAppearance.BorderSize = 0;
-            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button2.Image = ((System.Drawing.Image)(resources.GetObject("button2.Image")));
-            this.button2.Location = new System.Drawing.Point(513, 8);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(50, 50);
-            this.button2.TabIndex = 2;
-            this.button2.UseVisualStyleBackColor = false;
-            this.button2.Click += new System.EventHandler(this.button2_Click);
-            // 
-            // profiliFrm
-            // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Controls.Add(this.groupBox1);
-            this.Controls.Add(this.grbSearch);
-            this.Controls.Add(this.label1);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
-            this.Name = "profiliFrm";
-            this.Text = "profiliFrm";
-            this.Load += new System.EventHandler(this.profiliFrm_Load);
-            this.grbSearch.ResumeLayout(false);
-            this.grbSearch.PerformLayout();
-            this.groupBox1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
-            this.ResumeLayout(false);
-            this.PerformLayout();
-
-        }
-
-        #endregion
-
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.GroupBox grbSearch;
-        private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.TextBox textBox1;
-        private System.Windows.Forms.GroupBox groupBox1;
-        private System.Windows.Forms.DataGridView dataGridView1;
-        private System.Windows.Forms.Button button2;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column2;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column3;
-        private System.Windows.Forms.DataGridViewImageColumn Column4;
-        private System.Windows.Forms.DataGridViewImageColumn Column5;
+        base.Dispose(disposing);
     }
+
+    #region Windows Form Designer generated code
+
+    /// <summary>
+    /// Required method for Designer support - do not modify
+    /// the contents of this method with the code editor.
+    /// </summary>
+    private void InitializeComponent()
+    {
+        System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(profileFrm));
+        label1 = new System.Windows.Forms.Label();
+        grbSearch = new System.Windows.Forms.GroupBox();
+        button1 = new System.Windows.Forms.Button();
+        textBox1 = new System.Windows.Forms.TextBox();
+        groupBox1 = new System.Windows.Forms.GroupBox();
+        dataGridView1 = new System.Windows.Forms.DataGridView();
+        Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+        Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+        Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+        Column4 = new System.Windows.Forms.DataGridViewImageColumn();
+        Column5 = new System.Windows.Forms.DataGridViewImageColumn();
+        button2 = new System.Windows.Forms.Button();
+        grbSearch.SuspendLayout();
+        groupBox1.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+        SuspendLayout();
+        // 
+        // label1
+        // 
+        label1.AutoSize = true;
+        label1.Font = new System.Drawing.Font("Arial", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+        label1.ForeColor = System.Drawing.Color.FromArgb(0, 192, 192);
+        label1.Location = new System.Drawing.Point(14, 10);
+        label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+        label1.Name = "label1";
+        label1.Size = new System.Drawing.Size(100, 32);
+        label1.TabIndex = 0;
+        label1.Text = "Profile";
+        // 
+        // grbSearch
+        // 
+        grbSearch.BackColor = System.Drawing.Color.White;
+        grbSearch.Controls.Add(button1);
+        grbSearch.Controls.Add(textBox1);
+        grbSearch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+        grbSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+        grbSearch.ForeColor = System.Drawing.Color.FromArgb(0, 192, 192);
+        grbSearch.Location = new System.Drawing.Point(21, 51);
+        grbSearch.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+        grbSearch.Name = "grbSearch";
+        grbSearch.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
+        grbSearch.Size = new System.Drawing.Size(411, 82);
+        grbSearch.TabIndex = 1;
+        grbSearch.TabStop = false;
+        grbSearch.Text = "Search Profile";
+        grbSearch.SizeChanged += grbSearch_SizeChanged;
+        // 
+        // button1
+        // 
+        button1.BackColor = System.Drawing.Color.White;
+        button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+        button1.Cursor = System.Windows.Forms.Cursors.Hand;
+        button1.FlatAppearance.BorderSize = 0;
+        button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+        button1.Image = (System.Drawing.Image)resources.GetObject("button1.Image");
+        button1.Location = new System.Drawing.Point(337, 12);
+        button1.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+        button1.Name = "button1";
+        button1.Size = new System.Drawing.Size(58, 58);
+        button1.TabIndex = 1;
+        button1.UseVisualStyleBackColor = false;
+        button1.Click += button1_Click;
+        // 
+        // textBox1
+        // 
+        textBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+        textBox1.Location = new System.Drawing.Point(7, 24);
+        textBox1.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+        textBox1.Name = "textBox1";
+        textBox1.Size = new System.Drawing.Size(310, 26);
+        textBox1.TabIndex = 0;
+        // 
+        // groupBox1
+        // 
+        groupBox1.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+        groupBox1.BackColor = System.Drawing.Color.White;
+        groupBox1.Controls.Add(dataGridView1);
+        groupBox1.Controls.Add(button2);
+        groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+        groupBox1.ForeColor = System.Drawing.Color.FromArgb(0, 192, 192);
+        groupBox1.Location = new System.Drawing.Point(21, 140);
+        groupBox1.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+        groupBox1.Name = "groupBox1";
+        groupBox1.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
+        groupBox1.Size = new System.Drawing.Size(659, 321);
+        groupBox1.TabIndex = 2;
+        groupBox1.TabStop = false;
+        groupBox1.Text = "Lista";
+        groupBox1.Enter += groupBox1_Enter;
+        // 
+        // dataGridView1
+        // 
+        dataGridView1.AllowUserToAddRows = false;
+        dataGridView1.AllowUserToDeleteRows = false;
+        dataGridView1.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+        dataGridView1.BackgroundColor = System.Drawing.Color.White;
+        dataGridView1.BorderStyle = System.Windows.Forms.BorderStyle.None;
+        dataGridView1.ColumnHeadersHeight = 35;
+        dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { Column1, Column2, Column3, Column4, Column5 });
+        dataGridView1.Location = new System.Drawing.Point(2, 20);
+        dataGridView1.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+        dataGridView1.Name = "dataGridView1";
+        dataGridView1.ReadOnly = true;
+        dataGridView1.RowHeadersVisible = false;
+        dataGridView1.RowTemplate.Height = 30;
+        dataGridView1.Size = new System.Drawing.Size(589, 173);
+        dataGridView1.TabIndex = 3;
+        dataGridView1.CellContentClick += dataGridView1_CellContentClick;
+        // 
+        // Column1
+        // 
+        Column1.HeaderText = "ID";
+        Column1.Name = "Column1";
+        Column1.ReadOnly = true;
+        Column1.Width = 50;
+        // 
+        // Column2
+        // 
+        Column2.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+        Column2.HeaderText = "Type";
+        Column2.Name = "Column2";
+        Column2.ReadOnly = true;
+        // 
+        // Column3
+        // 
+        Column3.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+        Column3.HeaderText = "Description";
+        Column3.Name = "Column3";
+        Column3.ReadOnly = true;
+        // 
+        // Column4
+        // 
+        Column4.HeaderText = "";
+        Column4.Image = (System.Drawing.Image)resources.GetObject("Column4.Image");
+        Column4.Name = "Column4";
+        Column4.ReadOnly = true;
+        Column4.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+        Column4.Width = 50;
+        // 
+        // Column5
+        // 
+        Column5.HeaderText = "";
+        Column5.Image = (System.Drawing.Image)resources.GetObject("Column5.Image");
+        Column5.Name = "Column5";
+        Column5.ReadOnly = true;
+        Column5.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+        Column5.Width = 50;
+        // 
+        // button2
+        // 
+        button2.BackColor = System.Drawing.Color.White;
+        button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+        button2.Cursor = System.Windows.Forms.Cursors.Hand;
+        button2.FlatAppearance.BorderSize = 0;
+        button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+        button2.Image = (System.Drawing.Image)resources.GetObject("button2.Image");
+        button2.Location = new System.Drawing.Point(598, 9);
+        button2.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+        button2.Name = "button2";
+        button2.Size = new System.Drawing.Size(58, 58);
+        button2.TabIndex = 2;
+        button2.UseVisualStyleBackColor = false;
+        button2.Click += button2_Click;
+        // 
+        // profileFrm
+        // 
+        AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+        AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+        BackColor = System.Drawing.Color.White;
+        ClientSize = new System.Drawing.Size(933, 519);
+        Controls.Add(groupBox1);
+        Controls.Add(grbSearch);
+        Controls.Add(label1);
+        FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+        Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+        Name = "profileFrm";
+        Text = "profileFrm";
+        Load += profileFrm_Load;
+        grbSearch.ResumeLayout(false);
+        grbSearch.PerformLayout();
+        groupBox1.ResumeLayout(false);
+        ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+        ResumeLayout(false);
+        PerformLayout();
+
+    }
+
+    #endregion
+
+    private System.Windows.Forms.Label label1;
+    private System.Windows.Forms.GroupBox grbSearch;
+    private System.Windows.Forms.Button button1;
+    private System.Windows.Forms.TextBox textBox1;
+    private System.Windows.Forms.GroupBox groupBox1;
+    private System.Windows.Forms.DataGridView dataGridView1;
+    private System.Windows.Forms.Button button2;
+    private System.Windows.Forms.DataGridViewTextBoxColumn Column1;
+    private System.Windows.Forms.DataGridViewTextBoxColumn Column2;
+    private System.Windows.Forms.DataGridViewTextBoxColumn Column3;
+    private System.Windows.Forms.DataGridViewImageColumn Column4;
+    private System.Windows.Forms.DataGridViewImageColumn Column5;
 }
