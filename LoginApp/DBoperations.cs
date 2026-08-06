@@ -69,6 +69,11 @@ internal class DBoperations
             
             else
             {
+                if (!Directory.Exists(Path.GetDirectoryName(profilePath)))
+                {
+                    Directory.CreateDirectory(Path.GetDirectoryName(profilePath));
+                }
+
                 File.Create(profilePath).Close();
                 List<Profile> profileList = new List<Profile>();
                 profileList.Add(profile);
